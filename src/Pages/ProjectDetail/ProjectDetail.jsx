@@ -71,21 +71,23 @@ const ProjectDetail = () => {
             : project.description.en}
         </p>
 
-        <div
-          className="project-detail__techs"
-          aria-label="Tecnologías utilizadas"
-        >
-          <p>{t("projects.tech")}</p>
-          {project.technologies.map((tech, idx) => (
-            <div key={idx} className="project-detail__tech">
-              <img
-                src={tech}
-                alt={tech}
-                style={{ width: "100%", height: "100%", objectFit: "contain" }}
-              />
-            </div>
-          ))}
-        </div>
+        {project.technologies.length > 0 && (
+          <div
+            className="project-detail__techs"
+            aria-label="Tecnologías utilizadas"
+          >
+            <p>{t("projects.tech")}</p>
+            {project.technologies.map((tech, idx) => (
+              <div key={idx} className="project-detail__tech">
+                <img
+                  src={tech}
+                  alt={tech}
+                  style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="project-detail__actions">
           {project.url && (
